@@ -7,6 +7,14 @@
 
 <!-- recent:start -->
 
+| 项目 | 描述 | 主要语言 | ⭐ | 最近推送（北京时间） |
+| :--- | :--- | :--- | ---: | :--- |
+| [LeviLaunchroid_no_verification](https://github.com/FlyQingfeng/LeviLaunchroid_no_verification) | — | C++ | 0 | 2026-12-14 16:55 |
+| [astrbot-ai-partner](https://github.com/FlyQingfeng/astrbot-ai-partner) | — | Python | 0 | 2026-12-14 16:53 |
+| [astrbot_plugin_breezeblue_tts](https://github.com/FlyQingfeng/astrbot_plugin_breezeblue_tts) | — | Python | 0 | 2026-12-14 16:52 |
+| [MachineLearning](https://github.com/FlyQingfeng/MachineLearning) | — | — | 0 | 2026-12-14 16:52 |
+| [travel](https://github.com/FlyQingfeng/travel) | 一站式旅游电商平台 | Vue | 0 | 2025-02-17 18:33 |
+
 <!-- recent:end -->
 
 ### 🏆 代表作品
