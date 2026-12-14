@@ -1,0 +1,66 @@
+name: Refresh recent projects
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: write
+concurrency: recent-projects
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Update recent public repositories
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import base64, json, os, re, subprocess
+          from datetime import datetime, timezone, timedelta
+
+          def api(path, payload=None):
+              cmd = ['gh', 'api', path]
+              data = None
+              if payload:
+                  cmd += ['-X', 'PUT', '--input', '-']
+                  data = json.dumps(payload).encode()
+              return json.loads(subprocess.check_output(cmd, input=data))
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          owner = repo.split('/')[0]
+          projects = []
+          page = 1
+          while len(projects) < 5:
+              batch = api(f'users/{owner}/repos?type=owner&sort=pushed&direction=desc&per_page=100&page={page}')
+              projects.extend(r for r in batch if r['visibility'] == 'public'
+                              and not r['fork'] and not r['archived'] and r['pushed_at']
+                              and r['full_name'].lower() != repo.lower())
+              if len(batch) < 100:
+                  break
+              page += 1
+
+          def cell(value):
+              text = ' '.join((value or '—').split())
+              return re.sub(r'([\\|*_`~<>\[\]&@])', r'\\\1', text)
+
+          rows = ['| 项目 | 描述 | 主要语言 | ⭐ | 最近推送（北京时间） |',
+                  '| :--- | :--- | :--- | ---: | :--- |']
+          for r in projects[:5]:
+              date = datetime.fromisoformat(r['pushed_at'].replace('Z','+00:00')).astimezone(timezone(timedelta(hours=8)))
+              link = f"[{r['name']}]({r['html_url']})"
+              rows.append(f"| {link} | {cell(r['description'])} | {cell(r['language'])} | {r['stargazers_count']} | {date:%Y-%m-%d %H:%M} |")
+
+          path = f'repos/{repo}/contents/README.md'
+          file = api(path)
+          old = base64.b64decode(file['content']).decode()
+          start, end = '<!-- recent:start -->', '<!-- recent:end -->'
+          if old.count(start) != 1 or old.count(end) != 1 or old.index(start) >= old.index(end):
+              raise ValueError('Check recent project markers')
+          new = old.split(start)[0] + start + '\n\n' + '\n'.join(rows) + '\n\n' + end + old.split(end)[1]
+          if new != old:
+              api(path, dict(message='Refresh recent projects', sha=file['sha'],
+                             content=base64.b64encode(new.encode()).decode()))
+              print('Updated recent projects')
+          else:
+              print('No changes')
