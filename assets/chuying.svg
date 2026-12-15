@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="256" viewBox="0 0 160 64" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1a173b"/><stop offset=".6" stop-color="#523e8a"/><stop offset="1" stop-color="#cb8bed"/></linearGradient>
+    <path id="star" d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z"/>
+    <path id="hex" d="M-10 0L-5 -6H5L10 0L5 6H-5Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H160V64H0Z"/>
+  <path fill="#8260b5" d="M0 39H9V35H17V32H25V36H30V39H42V40H0ZM121 41H132V38H139V35H151V37H160V42H121ZM31 29H49V30H31ZM101 32H127V33H101Z"/>
+  <path fill="#523776" d="M0 38L19 47L29 41L52 54L84 50L109 55L131 43L141 45L160 36V64H0Z"/>
+  <path fill="#36235d" d="M0 39L20 51L30 48L61 60H99L129 49L139 51L160 41V64H0Z"/>
+  <path fill="#1b1637" d="M0 44H7V47H14V51H23V53H28V51H31V55H37V57H48V59H57V61H75V62H90V61H103V60H114V58H124V56H134V54H145V50H153V46H160V64H0Z"/>
+  <g fill="#ffde92"><use href="#star" x="25" y="20"/><use href="#star" x="110" y="13"/><use href="#star" x="134" y="29"/><path d="M8 27h2v2H8zM44 13h1v1h-1zM98 6h1v1h-1zM142 12h2v2h-2zM118 39h1v1h-1z"/></g>
+  <g fill="#ddd4ff"><use href="#star" x="56" y="23"/><use href="#star" x="121" y="23"/><path d="M12 10h1v1h-1zM37 34h2v2h-2zM65 8h2v2h-2zM127 9h1v1h-1zM150 24h1v1h-1z"/></g>
+  <g fill="#312455" stroke="#1d163a" stroke-width="2">
+    <path d="M53 37L60 31H100L107 37V46L101 52H91L85 58H75L69 52H59L53 46Z"/>
+    <g fill="#8263bc">
+      <use href="#hex" x="64" y="37"/><use href="#hex" x="96" y="37"/>
+      <use href="#hex" x="64" y="45"/><use href="#hex" x="96" y="45"/>
+      <use href="#hex" x="80" y="51" fill="#ae87e1"/>
+      <use href="#hex" x="80" y="39" fill="#ffd491"/>
+    </g>
+  </g>
+  <path fill="#e07a36" stroke="#211635" stroke-width="3" d="M64 19L73 24L80 11L87 24L96 19L92 37H68Z"/>
+  <path fill="#ffbf4a" d="M64 19L73 24L80 11L87 24L96 19L91 31H68ZM69 33H91V36H69Z"/>
+  <path fill="#fff2ac" d="M64 19L73 24L80 11V18L74 28ZM87 24L96 19L86 28ZM69 33H82V35H69Z"/>
+  <path fill="#943857" d="M76 27L80 22L84 27L80 32Z"/>
+  <path fill="#ff6552" d="M77 26L80 23L82 26L80 29Z"/>
+  <path fill="#fff2bc" d="M78 25H80V27H78ZM78 9H82V13H78ZM62 17H66V21H62ZM94 17H98V21H94Z"/>
+</svg>

@@ -1,6 +1,9 @@
 name: Refresh recent projects
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [README.md, .github/workflows/recent.yml]
   schedule:
     - cron: '17 */6 * * *'
 permissions:
@@ -29,35 +32,63 @@ jobs:
 
           repo = os.environ['GITHUB_REPOSITORY']
           owner = repo.split('/')[0]
-          projects = []
-          page = 1
-          while len(projects) < 5:
-              batch = api(f'users/{owner}/repos?type=owner&sort=pushed&direction=desc&per_page=100&page={page}')
-              projects.extend(r for r in batch if r['visibility'] == 'public'
-                              and not r['fork'] and not r['archived'] and r['pushed_at']
-                              and r['full_name'].lower() != repo.lower())
-              if len(batch) < 100:
-                  break
-              page += 1
-
-          def cell(value):
-              text = ' '.join((value or '—').split())
-              return re.sub(r'([\\|*_`~<>\[\]&@])', r'\\\1', text)
-
-          rows = ['| 项目 | 描述 | 主要语言 | ⭐ | 最近推送（北京时间） |',
-                  '| :--- | :--- | :--- | ---: | :--- |']
-          for r in projects[:5]:
-              date = datetime.fromisoformat(r['pushed_at'].replace('Z','+00:00')).astimezone(timezone(timedelta(hours=8)))
-              link = f"[{r['name']}]({r['html_url']})"
-              rows.append(f"| {link} | {cell(r['description'])} | {cell(r['language'])} | {r['stargazers_count']} | {date:%Y-%m-%d %H:%M} |")
-
           path = f'repos/{repo}/contents/README.md'
           file = api(path)
           old = base64.b64decode(file['content']).decode()
           start, end = '<!-- recent:start -->', '<!-- recent:end -->'
           if old.count(start) != 1 or old.count(end) != 1 or old.index(start) >= old.index(end):
               raise ValueError('Check recent project markers')
-          new = old.split(start)[0] + start + '\n\n' + '\n'.join(rows) + '\n\n' + end + old.split(end)[1]
+          stamp = re.compile(r'<!-- pushed:([\w.-]+) -->\d{4}-\d{2}-\d{2}')
+          featured = {name.lower() for name in stamp.findall(old)}
+          if not featured or len(featured) != old.count('<!-- pushed:'):
+              raise ValueError('Check featured project markers')
+
+          projects = {}
+          page = 1
+          while True:
+              batch = api(f'users/{owner}/repos?type=owner&sort=pushed&direction=desc&per_page=100&page={page}')
+              for project in batch:
+                  if (project['visibility'] == 'public' and not project['fork'] and not project['archived']
+                          and not project['disabled'] and project['size'] and project['pushed_at']
+                          and project['full_name'].lower() != repo.lower()):
+                      projects[project['name'].lower()] = project
+              if len(batch) < 100:
+                  break
+              page += 1
+          if not projects:
+              raise ValueError('No public projects returned')
+
+          def pushed(project):
+              date = datetime.fromisoformat(project['pushed_at'].replace('Z', '+00:00'))
+              return date.astimezone(timezone(timedelta(hours=8)))
+
+          def update_stamp(match):
+              name = match[1]
+              project = projects.get(name.lower())
+              if not project:
+                  print(f'::warning::Check featured project: {name}')
+                  return match[0]
+              return f'<!-- pushed:{name} -->{pushed(project):%Y-%m-%d}'
+
+          def cell(value):
+              text = ' '.join((value or '—').split())
+              return re.sub(r'([\\|*_`~<>\[\]&@])', r'\\\1', text)
+
+          summaries = {
+              'SuperMario': '用四个关卡测试 Feather2D 的地图、动画和音效',
+              'muduo-x': '支持 Linux 和 Windows 的 C++20 网络库',
+              'simplecrawl': '一个站点一份规则的 Python 爬虫库',
+          }
+          rows = ['| 项目 | 在做什么 | 推送时间（北京） |', '| :--- | :--- | ---: |']
+          recent = [project for name, project in projects.items() if name not in featured]
+          for project in recent[:3]:
+              name = project['name']
+              link = f"[{name}]({project['html_url']})"
+              summary = summaries.get(name) or project['description'] or project['language'] or '查看仓库'
+              rows.append(f'| {link} | {cell(summary[:70])} | {pushed(project):%Y-%m-%d %H:%M} |')
+
+          new = stamp.sub(update_stamp, old)
+          new = new.split(start)[0] + start + '\n\n' + '\n'.join(rows) + '\n\n' + end + new.split(end)[1]
           if new != old:
               api(path, dict(message='Refresh recent projects', sha=file['sha'],
                              content=base64.b64encode(new.encode()).decode()))

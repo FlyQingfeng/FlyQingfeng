@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="256" viewBox="0 0 160 64" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#211839"/><stop offset=".58" stop-color="#8b4064"/><stop offset="1" stop-color="#ff9961"/></linearGradient>
+    <path id="star" d="M0 -4L1 -1L4 0L1 1L0 4L-1 1L-4 0L-1 -1Z"/>
+    <path id="card" d="M-11 -18H11V-16H13V16H11V18H-11V16H-13V-16H-11Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H160V64H0Z"/>
+  <path fill="#c35c70" d="M0 38H10V35H21V38H28V40H43V41H0ZM115 39H129V36H136V33H149V36H160V40H115ZM25 31H53V32H25ZM96 46H134V47H96Z"/>
+  <path fill="#78385a" d="M0 44L23 41L45 53L83 49L105 54L133 44L143 46L160 39V64H0Z"/>
+  <path fill="#492445" d="M0 38L22 51L34 48L64 60H96L122 50L139 53L160 41V64H0Z"/>
+  <path fill="#211831" d="M0 46H8V48H14V52H24V50H26V54H32V56H44V59H55V61H69V62H96V60H112V58H122V56H134V54H143V51H149V47H156V45H160V64H0Z"/>
+  <g fill="#ffce83"><use href="#star" x="18" y="15"/><use href="#star" x="43" y="38"/><use href="#star" x="133" y="20"/><path d="M31 23h2v2h-2zM41 8h1v1h-1zM111 40h2v2h-2zM144 27h1v1h-1zM99 7h1v1h-1z"/></g>
+  <g fill="#fff1c3"><use href="#star" x="54" y="13"/><use href="#star" x="113" y="15"/><path d="M12 28h1v1h-1zM37 16h1v1h-1zM73 6h2v2h-2zM120 30h1v1h-1zM148 9h2v2h-2z"/></g>
+  <g transform="translate(69 32) rotate(-18)">
+    <use href="#card" fill="#f9a25c" stroke="#1e1932" stroke-width="4"/>
+    <use href="#card" y="-2" fill="#fff2ce"/>
+    <path fill="#453654" d="M0 -11L8 -3V2H6V4H3L1 2L4 7H-4L-1 2L-3 4H-6V2H-8V-3ZM-10 -17h3v3h-3z"/>
+  </g>
+  <g transform="translate(89 33) rotate(16)">
+    <use href="#card" fill="#f89c51" stroke="#1e1932" stroke-width="4"/>
+    <use href="#card" y="-2" fill="#fff4d7"/>
+    <path fill="#ffcb88" d="M-11 -12h1v22h-1zM10 -15h1v23h-1z"/>
+    <path fill="#bc3552" d="M-8 -7H-6V-9H-2L0 -7L2 -9H6V-7H8V-1L0 7L-8 -1ZM-10 -17h3v3h-3zM7 10h3v3H7z"/>
+    <path fill="#ff6356" d="M-8 -7H-6V-9H-2L0 -7L2 -9H6V-7H8L6 -2L-1 4L-8 -2Z"/>
+    <path fill="#ffd399" d="M-6 -7H-3V-5H-5V-3H-6Z"/>
+  </g>
+</svg>
